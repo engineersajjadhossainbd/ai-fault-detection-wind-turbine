@@ -6,7 +6,7 @@
 [![Author](https://img.shields.io/badge/Author-Sajjad_Hossain_Shawon-0B2C4A?style=flat-square)](https://github.com/engineersajjadhossainbd)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0009--0497--5335-A6CE39?style=flat-square&logo=orcid&logoColor=white)](https://orcid.org/0009-0009-0497-5335)
 
-> ⚠️ **Repository status:** This is a research showcase repository. The associated manuscript is currently **under peer review**, so code and data will be shared here after the review process permits. Nothing in this repository should be read as published results beyond what is stated below.
+> ⚠️ **Repository status:** This is a research showcase repository. The associated manuscript is currently **under peer review**, so the manuscript dataset is not redistributed; a synthetic-data implementation is included below. Nothing in this repository should be read as published results beyond what is stated below.
 
 ## 📌 Overview
 
@@ -59,3 +59,33 @@ Python · Machine Learning · SCADA analytics · Anomaly detection · Self-super
 ---
 
 *Part of my research program on AI-based fault detection and predictive maintenance for critical energy and telecom infrastructure.*
+
+---
+
+## 💻 Code in this repository
+
+Runnable Python implementation of the method pipeline on a **synthetic SCADA simulator** (the manuscript dataset itself is not redistributed):
+
+- `src/wind_fault/simulator.py` — physics power curve, autocorrelated wind, sensor channels, injected labelled faults (gearbox overheat, blade imbalance, pitch fault, sensor drift), Power Deviation Index
+- `src/wind_fault/models.py` — PDI rule vs IsolationForest (healthy-only training) vs MLP classifier, time-ordered split
+- `src/wind_fault/cli.py` — generate data → train/evaluate → `results/metrics.json` + `results/results.png`
+
+```bash
+pip install -r requirements.txt
+python examples/run_demo.py
+python -m pytest tests/ -q
+```
+
+### Example results (simulated data, 20,000 records, seed 42)
+
+![Results](results/results.png)
+
+| Model | ROC-AUC | F1 | Precision | Recall |
+|---|---|---|---|---|
+| PDI rule | 0.902 | 0.670 | 0.762 | 0.598 |
+| IsolationForest | 0.878 | 0.598 | 0.549 | 0.658 |
+| MLP classifier | 1.000 | 0.996 | 1.000 | 0.993 |
+
+> Synthetic faults are more separable than real SCADA faults, so these numbers validate the pipeline — they are **not** claimed as real-turbine performance. Manuscript figures are reported separately above.
+
+MIT licensed — see [LICENSE](LICENSE).
