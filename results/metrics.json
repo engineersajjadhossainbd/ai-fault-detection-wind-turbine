@@ -1,0 +1,24 @@
+{
+  "pdi_rule": {
+    "roc_auc": 0.9015,
+    "f1": 0.6698,
+    "precision": 0.7618,
+    "recall": 0.5976,
+    "threshold": 0.03
+  },
+  "isolation_forest": {
+    "roc_auc": 0.8776,
+    "f1": 0.598,
+    "precision": 0.5485,
+    "recall": 0.6575
+  },
+  "mlp_classifier": {
+    "roc_auc": 1.0,
+    "f1": 0.9964,
+    "precision": 1.0,
+    "recall": 0.9928
+  },
+  "n_train": 14000,
+  "n_test": 6000,
+  "fault_rate_test": 0.1392
+}
